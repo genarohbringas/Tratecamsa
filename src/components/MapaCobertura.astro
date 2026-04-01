@@ -1,0 +1,231 @@
+---
+---
+<section id="cobertura" class="cobertura">
+  <div class="cobertura-container">
+    <div class="cobertura-header">
+      <span class="section-badge">Dónde operamos</span>
+      <h2>Nuestra Cobertura</h2>
+      <p>Conectamos el centro y sureste de México con rutas estratégicas para la industria del acero.</p>
+    </div>
+
+    <div class="cobertura-content">
+      <div class="estados-lista">
+        <div class="estado-item">
+          <div class="estado-dot"></div>
+          <div>
+            <span class="estado-nombre">Ciudad de México</span>
+            <span class="estado-desc">Centro de operaciones principal</span>
+          </div>
+        </div>
+        <div class="estado-item">
+          <div class="estado-dot"></div>
+          <div>
+            <span class="estado-nombre">Estado de México</span>
+            <span class="estado-desc">Zona industrial Toluca</span>
+          </div>
+        </div>
+        <div class="estado-item">
+          <div class="estado-dot"></div>
+          <div>
+            <span class="estado-nombre">Puebla</span>
+            <span class="estado-desc">Corredor industrial</span>
+          </div>
+        </div>
+        <div class="estado-item">
+          <div class="estado-dot"></div>
+          <div>
+            <span class="estado-nombre">Veracruz</span>
+            <span class="estado-desc">Puerto y zona industrial</span>
+          </div>
+        </div>
+        <div class="estado-item">
+          <div class="estado-dot"></div>
+          <div>
+            <span class="estado-nombre">Oaxaca</span>
+            <span class="estado-desc">Cobertura sur</span>
+          </div>
+        </div>
+        <div class="estado-item">
+          <div class="estado-dot"></div>
+          <div>
+            <span class="estado-nombre">Chiapas</span>
+            <span class="estado-desc">Frontera sureste</span>
+          </div>
+        </div>
+        <div class="estado-item">
+          <div class="estado-dot"></div>
+          <div>
+            <span class="estado-nombre">Tabasco</span>
+            <span class="estado-desc">Zona petrolera</span>
+          </div>
+        </div>
+        <div class="estado-item">
+          <div class="estado-dot"></div>
+          <div>
+            <span class="estado-nombre">Mérida</span>
+            <span class="estado-desc">Península de Yucatán</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="mapa" class="mapa"></div>
+    </div>
+  </div>
+</section>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+.cobertura {
+  padding: 100px 24px;
+  background: var(--gray);
+}
+.cobertura-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.cobertura-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.section-badge {
+  display: inline-block;
+  background: rgba(255,107,0,0.1);
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.cobertura-header h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.cobertura-header p {
+  font-size: 1rem;
+  color: #666;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.cobertura-content {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.estados-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.estado-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--white);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.estado-item:hover {
+  border-color: var(--orange);
+  transform: translateX(4px);
+}
+.estado-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--orange);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.estado-nombre {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark);
+}
+.estado-desc {
+  display: block;
+  font-size: 11px;
+  color: #888;
+}
+.mapa {
+  height: 500px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid var(--white);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  z-index: 1;
+}
+@media (max-width: 900px) {
+  .cobertura-content {
+    grid-template-columns: 1fr;
+  }
+  .estados-lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mapa { height: 350px; }
+}
+</style>
+
+<script>
+import L from 'leaflet';
+
+const ciudades = [
+  { nombre: 'Ciudad de México', lat: 19.4326, lng: -99.1332, desc: 'Centro de operaciones' },
+  { nombre: 'Estado de México', lat: 19.2826, lng: -99.6557, desc: 'Zona industrial Toluca' },
+  { nombre: 'Puebla', lat: 19.0414, lng: -98.2063, desc: 'Corredor industrial' },
+  { nombre: 'Veracruz', lat: 19.1738, lng: -96.1342, desc: 'Puerto y zona industrial' },
+  { nombre: 'Oaxaca', lat: 17.0732, lng: -96.7266, desc: 'Cobertura sur' },
+  { nombre: 'Chiapas', lat: 16.7521, lng: -93.1152, desc: 'Frontera sureste' },
+  { nombre: 'Tabasco', lat: 17.9892, lng: -92.9475, desc: 'Zona petrolera' },
+  { nombre: 'Mérida', lat: 20.9674, lng: -89.5926, desc: 'Península de Yucatán' },
+];
+
+const mapa = L.map('mapa', {
+  center: [18.5, -95.0],
+  zoom: 6,
+  zoomControl: true,
+  scrollWheelZoom: false,
+});
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  attribution: '© OpenStreetMap © CARTO',
+  maxZoom: 18,
+}).addTo(mapa);
+
+const iconoNaranja = L.divIcon({
+  html: `<div style="
+    width:16px;height:16px;
+    background:#FF6B00;
+    border:3px solid white;
+    border-radius:50%;
+    box-shadow:0 2px 8px rgba(255,107,0,0.5);
+  "></div>`,
+  className: '',
+  iconSize: [16, 16],
+  iconAnchor: [8, 8],
+});
+
+ciudades.forEach(ciudad => {
+  L.marker([ciudad.lat, ciudad.lng], { icon: iconoNaranja })
+    .addTo(mapa)
+    .bindPopup(`
+      <div style="font-family:Inter,sans-serif;padding:4px">
+        <strong style="color:#FF6B00;font-size:14px">${ciudad.nombre}</strong><br/>
+        <span style="color:#666;font-size:12px">${ciudad.desc}</span>
+      </div>
+    `);
+});
+</script>

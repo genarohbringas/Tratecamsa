@@ -1,0 +1,208 @@
+---
+---
+<section id="servicios" class="servicios">
+  <div class="servicios-container">
+    <div class="servicios-header">
+      <span class="section-badge">Lo que hacemos</span>
+      <h2>Nuestros Servicios</h2>
+      <p>Especializados en el transporte de carga pesada industrial. El trabajo duro es lo nuestro.</p>
+    </div>
+
+    <div class="servicios-grid">
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="16" width="32" height="16" rx="2" fill="currentColor" opacity="0.15"/>
+            <rect x="4" y="20" width="32" height="8" rx="1" fill="currentColor"/>
+            <rect x="36" y="22" width="8" height="10" rx="1" fill="currentColor" opacity="0.8"/>
+            <circle cx="11" cy="36" r="4" fill="currentColor"/>
+            <circle cx="29" cy="36" r="4" fill="currentColor"/>
+            <circle cx="11" cy="36" r="2" fill="white"/>
+            <circle cx="29" cy="36" r="2" fill="white"/>
+          </svg>
+        </div>
+        <h3>Transporte de planchas de acero</h3>
+        <p>Nuestra especialidad. Movemos planchas, láminas y estructuras de acero con el equipo adecuado y la experiencia que el material exige.</p>
+        <div class="servicio-footer">
+          <span class="servicio-tag">Carga pesada</span>
+          <span class="servicio-tag">Acero estructural</span>
+        </div>
+      </div>
+
+      <div class="servicio-card featured">
+        <div class="featured-badge">Principal</div>
+        <div class="servicio-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="18" width="36" height="14" rx="2" fill="currentColor" opacity="0.15"/>
+            <rect x="2" y="22" width="36" height="6" rx="1" fill="currentColor"/>
+            <rect x="38" y="20" width="8" height="12" rx="1" fill="currentColor" opacity="0.8"/>
+            <circle cx="10" cy="36" r="4" fill="currentColor"/>
+            <circle cx="26" cy="36" r="4" fill="currentColor"/>
+            <circle cx="10" cy="36" r="2" fill="white"/>
+            <circle cx="26" cy="36" r="2" fill="white"/>
+            <rect x="8" y="14" width="20" height="8" rx="1" fill="currentColor" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3>Materiales industriales</h3>
+        <p>Transportamos todo tipo de materiales industriales con unidades especializadas, asegurando que tu carga llegue en tiempo y en perfectas condiciones.</p>
+        <div class="servicio-footer">
+          <span class="servicio-tag">Industrial</span>
+          <span class="servicio-tag">Carga general</span>
+        </div>
+      </div>
+
+      <div class="servicio-card">
+        <div class="servicio-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="20" width="40" height="12" rx="2" fill="currentColor" opacity="0.15"/>
+            <rect x="2" y="23" width="40" height="6" rx="1" fill="currentColor"/>
+            <rect x="42" y="21" width="4" height="10" rx="1" fill="currentColor" opacity="0.8"/>
+            <circle cx="10" cy="35" r="4" fill="currentColor"/>
+            <circle cx="22" cy="35" r="4" fill="currentColor"/>
+            <circle cx="34" cy="35" r="4" fill="currentColor"/>
+            <circle cx="10" cy="35" r="2" fill="white"/>
+            <circle cx="22" cy="35" r="2" fill="white"/>
+            <circle cx="34" cy="35" r="2" fill="white"/>
+          </svg>
+        </div>
+        <h3>Carga sobredimensionada</h3>
+        <p>Para cargas que superan las dimensiones estándar. Gestionamos permisos especiales y coordinamos el traslado con todos los protocolos de seguridad.</p>
+        <div class="servicio-footer">
+          <span class="servicio-tag">Sobredimensionada</span>
+          <span class="servicio-tag">Permisos especiales</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.servicios {
+  padding: 100px 24px;
+  background: var(--white);
+}
+.servicios-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.servicios-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.section-badge {
+  display: inline-block;
+  background: rgba(255,107,0,0.1);
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.servicios-header h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.servicios-header p {
+  font-size: 1.05rem;
+  color: #666;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.servicio-card {
+  background: var(--gray);
+  border-radius: 16px;
+  padding: 36px 28px;
+  border: 2px solid transparent;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.servicio-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(255,107,0,0.12);
+}
+.servicio-card.featured {
+  background: var(--dark);
+  border-color: var(--orange);
+}
+.servicio-card.featured h3 {
+  color: var(--white);
+}
+.servicio-card.featured p {
+  color: rgba(255,255,255,0.7);
+}
+.featured-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.servicio-icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(255,107,0,0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange);
+}
+.servicio-icon svg {
+  width: 32px;
+  height: 32px;
+}
+.servicio-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.3;
+}
+.servicio-card p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.65;
+  flex: 1;
+}
+.servicio-footer {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.servicio-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--orange);
+  background: rgba(255,107,0,0.1);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+.servicio-card.featured .servicio-tag {
+  background: rgba(255,107,0,0.2);
+}
+@media (max-width: 900px) {
+  .servicios-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+}
+</style>

@@ -1,0 +1,254 @@
+---
+---
+<section id="clientes" class="clientes">
+  <div class="clientes-container">
+    <div class="clientes-header">
+      <span class="section-badge">Quienes confían en nosotros</span>
+      <h2>Nuestros Clientes</h2>
+      <p>Empresas líderes del sector industrial que eligen TRATECAMSA por nuestra confiabilidad y experiencia.</p>
+    </div>
+
+    <div class="logos-track-wrapper">
+      <div class="logos-track">
+        <div class="logo-card">
+          <img src="/vilsa.jpg" alt="Industrial Acero Vilsa" class="logo-img"/>
+          <div class="logo-info">
+            <span class="logo-name">Industrial Acero Vilsa</span>
+            <span class="logo-sector">Acero industrial</span>
+          </div>
+        </div>
+        <div class="logo-card">
+          <img src="/thanos.png" alt="Thanos Steel" class="logo-img"/>
+          <div class="logo-info">
+            <span class="logo-name">Thanos Steel</span>
+            <span class="logo-sector">Manufactura de acero</span>
+          </div>
+        </div>
+        <div class="logo-card">
+          <img src="/ferre.jpeg" alt="Ferrebarniedo" class="logo-img"/>
+          <div class="logo-info">
+            <span class="logo-name">Ferrebarniedo</span>
+            <span class="logo-sector">Ferretería industrial</span>
+          </div>
+        </div>
+        <!-- Duplicados para loop infinito -->
+        <div class="logo-card">
+          <img src="/vilsa.jpg" alt="Industrial Acero Vilsa" class="logo-img"/>
+          <div class="logo-info">
+            <span class="logo-name">Industrial Acero Vilsa</span>
+            <span class="logo-sector">Acero industrial</span>
+          </div>
+        </div>
+        <div class="logo-card">
+          <img src="/thanos.png" alt="Thanos Steel" class="logo-img"/>
+          <div class="logo-info">
+            <span class="logo-name">Thanos Steel</span>
+            <span class="logo-sector">Manufactura de acero</span>
+          </div>
+        </div>
+        <div class="logo-card">
+          <img src="/ferre.jpeg" alt="Ferrebarniedo" class="logo-img"/>
+          <div class="logo-info">
+            <span class="logo-name">Ferrebarniedo</span>
+            <span class="logo-sector">Ferretería industrial</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonios">
+      <div class="testimonio">
+        <div class="testimonio-stars">★★★★★</div>
+        <p>"TRATECAMSA siempre entrega a tiempo. Su manejo de planchas de acero es impecable, sin daños y con la seguridad que necesitamos."</p>
+        <div class="testimonio-autor">
+          <div class="autor-avatar">JR</div>
+          <div>
+            <span class="autor-nombre">Jorge Ramírez</span>
+            <span class="autor-cargo">Gerente de Logística — Industrial Acero Vilsa</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio">
+        <div class="testimonio-stars">★★★★★</div>
+        <p>"Llevamos 3 años trabajando con TRATECAMSA. Son profesionales, puntuales y saben cómo manejar carga pesada sin complicaciones."</p>
+        <div class="testimonio-autor">
+          <div class="autor-avatar">ML</div>
+          <div>
+            <span class="autor-nombre">María López</span>
+            <span class="autor-cargo">Directora de Operaciones — Thanos Steel</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonio">
+        <div class="testimonio-stars">★★★★★</div>
+        <p>"El mejor servicio de transporte industrial que hemos contratado. Confiables, con buena comunicación y precios competitivos."</p>
+        <div class="testimonio-autor">
+          <div class="autor-avatar">CA</div>
+          <div>
+            <span class="autor-nombre">Carlos Ávila</span>
+            <span class="autor-cargo">Director General — Ferrebarniedo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.clientes {
+  padding: 100px 24px;
+  background: var(--dark);
+  overflow: hidden;
+}
+.clientes-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.clientes-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.section-badge {
+  display: inline-block;
+  background: rgba(255,107,0,0.15);
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.clientes-header h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.clientes-header p {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.logos-track-wrapper {
+  overflow: hidden;
+  margin-bottom: 64px;
+  mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+}
+.logos-track {
+  display: flex;
+  gap: 20px;
+  animation: slide 14s linear infinite;
+  width: max-content;
+}
+@keyframes slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.logo-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 300px;
+  transition: border-color 0.3s;
+  flex-shrink: 0;
+}
+.logo-card:hover {
+  border-color: var(--orange);
+}
+.logo-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: white;
+  padding: 6px;
+  flex-shrink: 0;
+}
+.logo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.logo-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+.logo-sector {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+}
+.testimonios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.testimonio {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.3s;
+}
+.testimonio:hover {
+  border-color: var(--orange);
+}
+.testimonio-stars {
+  color: var(--orange);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+.testimonio p {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  flex: 1;
+  font-style: italic;
+}
+.testimonio-autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.autor-avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.autor-nombre {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+}
+.autor-cargo {
+  display: block;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.4;
+}
+@media (max-width: 900px) {
+  .testimonios { grid-template-columns: 1fr; }
+}
+</style>

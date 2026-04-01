@@ -1,0 +1,201 @@
+---
+---
+<section id="galeria" class="galeria">
+  <div class="galeria-container">
+    <div class="galeria-header">
+      <span class="section-badge">Nuestro trabajo</span>
+      <h2>Galería</h2>
+      <p>Imágenes reales de nuestras operaciones y flota de transporte.</p>
+    </div>
+
+    <div class="galeria-grid">
+      <div class="galeria-item grande" onclick="abrirLightbox('/A.jpg')">
+        <img src="/A.jpg" alt="TRATECAMSA operaciones"/>
+        <div class="galeria-overlay">
+          <span class="galeria-zoom">+</span>
+        </div>
+      </div>
+      <div class="galeria-item" onclick="abrirLightbox('/B.jpg')">
+        <img src="/B.jpg" alt="TRATECAMSA flota"/>
+        <div class="galeria-overlay">
+          <span class="galeria-zoom">+</span>
+        </div>
+      </div>
+      <div class="galeria-item" onclick="abrirLightbox('/C.jpg')">
+        <img src="/C.jpg" alt="TRATECAMSA carga"/>
+        <div class="galeria-overlay">
+          <span class="galeria-zoom">+</span>
+        </div>
+      </div>
+      <div class="galeria-item grande" onclick="abrirLightbox('/D.jpg')">
+        <img src="/D.jpg" alt="TRATECAMSA transporte"/>
+        <div class="galeria-overlay">
+          <span class="galeria-zoom">+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="cerrarLightbox()">
+    <button class="lightbox-close" onclick="cerrarLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt=""/>
+  </div>
+</section>
+
+<style>
+.galeria {
+  padding: 100px 24px;
+  background: var(--gray);
+}
+.galeria-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.galeria-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.section-badge {
+  display: inline-block;
+  background: rgba(255,107,0,0.1);
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.galeria-header h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.galeria-header p {
+  font-size: 1rem;
+  color: #666;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 280px);
+  gap: 16px;
+}
+.galeria-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.galeria-item.grande {
+  grid-column: span 2;
+}
+.galeria-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.galeria-item:hover img {
+  transform: scale(1.05);
+}
+.galeria-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,107,0,0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+.galeria-item:hover .galeria-overlay {
+  background: rgba(255,107,0,0.4);
+}
+.galeria-zoom {
+  font-size: 3rem;
+  color: white;
+  font-weight: 300;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.galeria-item:hover .galeria-zoom {
+  opacity: 1;
+  transform: scale(1);
+}
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox.open {
+  display: flex;
+}
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 10000;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.lightbox-close:hover {
+  background: rgba(255,255,255,0.1);
+}
+@media (max-width: 768px) {
+  .galeria-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 200px);
+  }
+  .galeria-item.grande {
+    grid-column: span 2;
+  }
+}
+</style>
+
+<script>
+function abrirLightbox(src: string) {
+  const lightbox = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg') as HTMLImageElement;
+  if (img) img.src = src;
+  lightbox?.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function cerrarLightbox() {
+  document.getElementById('lightbox')?.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') cerrarLightbox();
+});
+
+(window as any).abrirLightbox = abrirLightbox;
+(window as any).cerrarLightbox = cerrarLightbox;
+</script>

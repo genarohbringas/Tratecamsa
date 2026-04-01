@@ -1,0 +1,44 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "TRATECAMSA | Transporte de Carga Pesada",
+  description = "Especialistas en transporte de planchas de acero y carga pesada en México. Cobertura CDMX, Puebla, Veracruz, Oaxaca, Chiapas, Tabasco, Mérida y más.",
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --orange: #FF6B00;
+    --orange-dark: #E55A00;
+    --dark: #1A1A1A;
+    --dark2: #2C2C2C;
+    --gray: #F5F5F5;
+    --gray2: #E0E0E0;
+    --white: #FFFFFF;
+    --font: 'Inter', sans-serif;
+  }
+  html { scroll-behavior: smooth; font-family: var(--font); }
+  body { background: var(--white); color: var(--dark); overflow-x: hidden; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; border: none; font-family: var(--font); }
+</style>

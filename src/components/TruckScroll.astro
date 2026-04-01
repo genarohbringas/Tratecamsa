@@ -1,0 +1,199 @@
+---
+---
+<section class="truck-section">
+  <div class="road-scene">
+    <div class="sky-strip"></div>
+
+    <div class="truck-wrapper" id="truckWrapper">
+      <svg id="truck" viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- Remolque -->
+        <rect x="0" y="30" width="290" height="60" rx="4" fill="#2C2C2C"/>
+        <rect x="2" y="32" width="286" height="56" rx="3" fill="#3A3A3A"/>
+        <!-- Líneas del remolque -->
+        <line x1="60" y1="32" x2="60" y2="88" stroke="#2C2C2C" stroke-width="1.5"/>
+        <line x1="120" y1="32" x2="120" y2="88" stroke="#2C2C2C" stroke-width="1.5"/>
+        <line x1="180" y1="32" x2="180" y2="88" stroke="#2C2C2C" stroke-width="1.5"/>
+        <line x1="240" y1="32" x2="240" y2="88" stroke="#2C2C2C" stroke-width="1.5"/>
+        <!-- Planchas de acero en el remolque -->
+        <rect x="10" y="35" width="270" height="8" rx="1" fill="#888" opacity="0.6"/>
+        <rect x="10" y="45" width="270" height="8" rx="1" fill="#999" opacity="0.5"/>
+        <rect x="10" y="55" width="270" height="8" rx="1" fill="#888" opacity="0.4"/>
+        <!-- Cabina -->
+        <rect x="290" y="18" width="95" height="72" rx="6" fill="#FF6B00"/>
+        <rect x="292" y="20" width="91" height="68" rx="5" fill="#E55A00"/>
+        <!-- Ventana cabina -->
+        <rect x="310" y="24" width="60" height="34" rx="4" fill="#1A1A1A"/>
+        <rect x="312" y="26" width="56" height="30" rx="3" fill="#2A3A4A" opacity="0.9"/>
+        <!-- Detalle ventana -->
+        <line x1="340" y1="26" x2="340" y2="56" stroke="#1A1A1A" stroke-width="1.5"/>
+        <!-- Parrilla frontal -->
+        <rect x="375" y="50" width="12" height="30" rx="2" fill="#1A1A1A"/>
+        <line x1="375" y1="56" x2="387" y2="56" stroke="#333" stroke-width="1"/>
+        <line x1="375" y1="62" x2="387" y2="62" stroke="#333" stroke-width="1"/>
+        <line x1="375" y1="68" x2="387" y2="68" stroke="#333" stroke-width="1"/>
+        <line x1="375" y1="74" x2="387" y2="74" stroke="#333" stroke-width="1"/>
+        <!-- Faro -->
+        <rect x="383" y="38" width="14" height="10" rx="2" fill="#FFF9C4"/>
+        <rect x="384" y="39" width="12" height="8" rx="1" fill="#FFEE58"/>
+        <!-- Espejo -->
+        <rect x="385" y="22" width="8" height="12" rx="2" fill="#1A1A1A"/>
+        <!-- Logo TRATECAMSA en cabina -->
+        <text x="296" y="72" font-family="Arial" font-size="6" font-weight="bold" fill="white" opacity="0.9">TRATECAMSA</text>
+        <!-- Chasis -->
+        <rect x="20" y="88" width="360" height="8" rx="2" fill="#1A1A1A"/>
+        <!-- Ruedas traseras dobles -->
+        <circle cx="55" cy="96" r="16" fill="#1A1A1A"/>
+        <circle cx="55" cy="96" r="11" fill="#333"/>
+        <circle cx="55" cy="96" r="5" fill="#555"/>
+        <circle cx="80" cy="96" r="16" fill="#1A1A1A"/>
+        <circle cx="80" cy="96" r="11" fill="#333"/>
+        <circle cx="80" cy="96" r="5" fill="#555"/>
+        <!-- Ruedas centrales -->
+        <circle cx="190" cy="96" r="16" fill="#1A1A1A"/>
+        <circle cx="190" cy="96" r="11" fill="#333"/>
+        <circle cx="190" cy="96" r="5" fill="#555"/>
+        <!-- Ruedas delanteras -->
+        <circle cx="345" cy="96" r="16" fill="#1A1A1A"/>
+        <circle cx="345" cy="96" r="11" fill="#333"/>
+        <circle cx="345" cy="96" r="5" fill="#555"/>
+        <!-- Escape/humo -->
+        <rect x="370" y="8" width="6" height="14" rx="3" fill="#555"/>
+      </svg>
+    </div>
+
+    <!-- Humo animado -->
+    <div class="smoke-container" id="smokeContainer">
+      <div class="smoke s1"></div>
+      <div class="smoke s2"></div>
+      <div class="smoke s3"></div>
+    </div>
+
+    <div class="road">
+      <div class="road-line"></div>
+    </div>
+  </div>
+
+  <div class="truck-text">
+    <span>Transportando tu carga por México</span>
+  </div>
+</section>
+
+<style>
+.truck-section {
+  background: var(--dark);
+  overflow: hidden;
+  position: relative;
+}
+.road-scene {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+}
+.sky-strip {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 60px;
+  background: #111;
+}
+.truck-wrapper {
+  position: absolute;
+  bottom: 40px;
+  left: -440px;
+  width: 420px;
+  z-index: 2;
+}
+#truck {
+  width: 100%;
+  height: auto;
+}
+.smoke-container {
+  position: absolute;
+  bottom: 95px;
+  left: -30px;
+  z-index: 3;
+}
+.smoke {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(180,180,180,0.35);
+  animation: smokeRise 1.2s ease-out infinite;
+}
+.s1 { width: 14px; height: 14px; left: 0; animation-delay: 0s; }
+.s2 { width: 20px; height: 20px; left: -8px; animation-delay: 0.4s; }
+.s3 { width: 26px; height: 26px; left: -16px; animation-delay: 0.8s; }
+@keyframes smokeRise {
+  0%   { transform: translateY(0) scale(1); opacity: 0.5; }
+  100% { transform: translateY(-40px) scale(1.8); opacity: 0; }
+}
+.road {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 44px;
+  background: #222;
+  border-top: 3px solid #444;
+}
+.road-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #FF6B00 0px, #FF6B00 40px,
+    transparent 40px, transparent 80px
+  );
+  animation: roadMove 0.5s linear infinite;
+}
+@keyframes roadMove {
+  from { background-position: 0 0; }
+  to   { background-position: -80px 0; }
+}
+.truck-text {
+  text-align: center;
+  padding: 20px;
+  background: var(--dark);
+}
+.truck-text span {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+</style>
+
+<script>
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+
+const truck = document.getElementById('truckWrapper');
+const smoke = document.getElementById('smokeContainer');
+
+if (truck) {
+  gsap.to(truck, {
+    x: window.innerWidth + 500,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.truck-section',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: 1,
+    }
+  });
+}
+
+if (smoke) {
+  gsap.to(smoke, {
+    x: window.innerWidth + 500,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.truck-section',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: 1,
+    }
+  });
+}
+</script>

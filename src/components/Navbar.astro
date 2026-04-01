@@ -1,0 +1,153 @@
+---
+---
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <span class="logo-trate">TRATE</span><span class="logo-camsa">CAMSA</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#clientes">Clientes</a></li>
+      <li><a href="#cobertura">Cobertura</a></li>
+      <li><a href="#galeria">Galería</a></li>
+    </ul>
+
+    <a href="#cotizador" class="nav-cta">Cotiza tu carga</a>
+
+    <button class="nav-burger" id="burger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#clientes">Clientes</a>
+    <a href="#cobertura">Cobertura</a>
+    <a href="#galeria">Galería</a>
+    <a href="#cotizador" class="mobile-cta">Cotiza tu carga</a>
+  </div>
+</nav>
+
+<style>
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--white);
+  transition: box-shadow 0.3s;
+}
+#navbar.scrolled {
+  box-shadow: 0 2px 20px rgba(0,0,0,0.12);
+}
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.nav-logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+.logo-trate { color: var(--orange); }
+.logo-camsa { color: var(--dark); }
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--orange); }
+.nav-cta {
+  background: var(--orange);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.nav-cta:hover { background: var(--orange-dark); }
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  padding: 4px;
+}
+.nav-burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--dark);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  background: var(--white);
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--gray2);
+  gap: 4px;
+}
+.nav-mobile a {
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 0;
+  color: var(--dark);
+  border-bottom: 1px solid var(--gray);
+}
+.nav-mobile a:hover { color: var(--orange); }
+.mobile-cta {
+  margin-top: 8px;
+  background: var(--orange) !important;
+  color: var(--white) !important;
+  padding: 12px 20px !important;
+  border-radius: 6px;
+  text-align: center;
+  border: none !important;
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .nav-burger { display: flex; }
+  .nav-mobile.open { display: flex; }
+}
+</style>
+
+<script>
+const navbar = document.getElementById('navbar');
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+window.addEventListener('scroll', () => {
+  navbar?.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+burger?.addEventListener('click', () => {
+  mobileMenu?.classList.toggle('open');
+});
+
+mobileMenu?.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+</script>
